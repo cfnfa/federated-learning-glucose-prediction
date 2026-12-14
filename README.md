@@ -4,7 +4,6 @@ A Python research project for predicting interstitial glucose concentrations in 
 
 The model uses 12 consecutive observations and predicts glucose 6 steps ahead (approximately 30 minutes, assuming 5-minute samples). It incorporates bolus insulin, basal insulin, CGM glucose, and carbohydrate input.
 
-> **Research use only:** This project is for research and education. It must not be used for clinical decisions or to control insulin delivery.
 
 ## Project Overview
 
@@ -49,13 +48,9 @@ The federated experiment directories provide `pyproject.toml` files containing t
 
 ## Data and Privacy
 
-The scripts expect a local dataset at paths beginning with:
+The scripts expect a local dataset of CONTINUOUS GLUCOSE MONITORING DATA
 
-```text
-C:/Users/clara/Desktop/TFG/Codigo TFG/1.Extract and preprocess/final_data
-```
-
-Before running the project, update these hard-coded paths in the preprocessing and training scripts to your local dataset location. Source and processed patient records are not included in this repository.
+Before running the project, update hard-coded paths in the preprocessing and training scripts to your local dataset location. Source and processed patient records are not included in this repository.
 
 Each processed record should contain:
 
@@ -63,8 +58,6 @@ Each processed record should contain:
 - `Basal`
 - `CGM(mg/dl)`
 - `Carb Input`
-
-Do not publish raw patient data or identifiable health information. Keep datasets and model artifacts in private storage.
 
 ## Preprocessing
 
@@ -162,22 +155,11 @@ These artifacts should not be committed when they contain sensitive data or are 
 
 ## Known Limitations
 
-- The source dataset is not provided with the repository.
-- Several scripts contain hard-coded Windows paths.
 - The data split and preprocessing details may need adjustment for a new dataset.
 - The federated apps use fixed client counts and experiment-specific hyperparameters.
 - W&B is enabled in multiple configurations.
 - Generated caches, outputs, and model weights may be present in the source tree and should be reviewed before reuse.
 
-## Contributing
-
-Contributions should:
-
-1. Avoid adding identifiable patient data or credentials.
-2. Replace hard-coded paths with configurable arguments or environment variables.
-3. Keep experiment configuration inside `pyproject.toml` or a separate configuration file.
-4. Document the data schema and reproducibility settings.
-5. Add tests for preprocessing and metric calculations where possible.
 
 ## Author
 
